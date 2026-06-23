@@ -1,0 +1,50 @@
+filters:
+  and:
+    - 'status != ""'
+    - 'file.folder != ""'
+    - '!file.inFolder("_templates")'
+    - '!file.inFolder("_attachments")'
+properties:
+  status:
+    displayName: 状态
+  type:
+    displayName: 类型
+  created:
+    displayName: 创建
+views:
+  - type: table
+    name: 生命周期总览
+    order:
+      - file.name
+      - status
+      - type
+      - file.folder
+    sort:
+      - property: status
+        direction: ASC
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 待整理（Inbox）
+    filters:
+      and:
+        - 'status == "inbox"'
+    order:
+      - file.name
+      - type
+      - created
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: 待复核（Review）
+    filters:
+      and:
+        - 'status == "review"'
+    order:
+      - file.name
+      - type
+      - file.folder
+    sort:
+      - property: file.mtime
+        direction: DESC
